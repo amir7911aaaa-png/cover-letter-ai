@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cover Letter AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0D0D0D; color: #F0EDE6; font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+.hero { padding: 48px 20px 32px; text-align: center; border-bottom: 1px solid #1E1E1E; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7EE8A2; border: 1px solid #7EE8A233; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+h1 { font-size: clamp(28px, 6vw, 56px); font-weight: 400; line-height: 1.1; margin-bottom: 12px; }
+h1 em { font-style: italic; color: #7EE8A2; }
+.sub { font-size: 15px; color: #666; max-width: 380px; margin: 0 auto 24px; line-height: 1.6; }
+.usage-bar { display: inline-flex; align-items: center; gap: 10px; background: #111; border: 1px solid #1E1E1E; border-radius: 100px; padding: 8px 18px; font-size: 13px; color: #555; }
+.dots { display: flex; gap: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #222; }
+.dot.on { background: #7EE8A2; }
+.main { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
+.card { background: #111; border: 1px solid #1A1A1A; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+label { display: block; font-size: 12px; font-weight: 500; color: #666; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+input, textarea, select { width: 100%; background: #0D0D0D; border: 1px solid #1E1E1E; border-radius: 8px; padding: 11px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: #F0EDE6; outline: none; margin-bottom: 16px; resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: #7EE8A2; }
+select option { background: #111; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:500px){ .row { grid-template-columns: 1fr; } }
+.btn { width: 100%; padding: 15px; background: #7EE8A2; color: #0D0D0D; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: opacity 0.2s; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:hover:not(:disabled) { opacity: 0.85; }
+.result { background: #111; border: 1px solid #1A1A1A; border-radius: 14px; overflow: hidden; animation: up 0.3s ease; }
+@keyframes up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.result-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #1A1A1A; }
+.result-top span { font-size: 12px; color: #7EE8A2; font-weight: 500; }
+.copy { background: #1A1A1A; border: 1px solid #252525; color: #777; font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
+.copy.ok { color: #7EE8A2; border-color: #7EE8A244; }
+.result-body { padding: 24px; font-size: 14px; line-height: 1.8; color: #B8B4AC; white-space: pre-wrap; }
+.loading { padding: 48px; text-align: center; }
+.spinner { width: 28px; height: 28px; border: 2px solid #1E1E1E; border-top-color: #7EE8A2; border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { font-size: 13px; color: #444; }
+.err { background: #180E0E; border: 1px solid #FF4D4D22; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #FF7070; margin-top: 14px; }
+.paywall { background: #0F150F; border: 1px solid #7EE8A222; border-radius: 14px; padding: 40px 24px; text-align: center; animation: up 0.3s ease; }
+.paywall h2 { font-size: 24px; font-weight: 400; margin-bottom: 10px; }
+.paywall p { font-size: 14px; color: #555; margin-bottom: 28px; line-height: 1.6; }
+.price { font-size: 48px; color: #7EE8A2; margin-bottom: 20px; }
+.price span { font-size: 16px; color: #444; }
+.upgrade { display: inline-block; background: #7EE8A2; color: #0D0D0D; border: none; border-radius: 10px; padding: 14px 32px; font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="badge">AI-Powered · Free to Start</div>
+<h1>Cover letters that<br><em>get you hired</em></h1>
+<p class="sub">Paste the job description, get a tailored letter in seconds.</p>
+<div class="usage-bar">
+<div class="dots" id="dots"></div>
+<span id="usage-text"></span>
+</div>
+</div>
+<div class="main">
+<div class="card">
+<div class="row">
+<div>
+<label>Your full name</label>
+<input id="name" placeholder="Alex Johnson">
+</div>
+<div>
+<label>Job title applying for</label>
+<input id="job" placeholder="Product Designer">
+</div>
+</div>
+<div class="row">
+<div>
+<label>Company name</label>
+<input id="company" placeholder="Stripe">
+</div>
+<div>
+<label>Tone</label>
+<select id="tone">
+<option value="professional">Professional</option>
+<option value="friendly">Warm & Friendly</option>
+<option value="bold">Confident & Bold</option>
+</select>
+</div>
+</div>
+<label>Job description (paste here)</label>
+<textarea id="jobdesc" rows="5" placeholder="Paste the full job posting..."></textarea>
+<label>Your background <span style="color:#333;font-weight:400">(optional)</span></label>
+<textarea id="exp" rows="3" placeholder="3 years at startup, led mobile redesign..."></textarea>
+<button class="btn" id="genBtn" onclick="generate()">Generate Cover Letter →</button>
+<div id="err"></div>
+</div>
+<div id="output"></div>
+</div>
+<script>
+const FREE_LIMIT = 3;
+const KEY = 'cl_v1';
+function getCount() {
+  try { return parseInt(localStorage.getItem(KEY) || '0'); } catch { return 0; }
+}
+function addCount() {
+  try { localStorage.setItem(KEY, getCount() + 1); } catch {}
+}
+function updateUI() {
+  const count = getCount();
+  const rem = Math.max(0, FREE_LIMIT - count);
+  const dots = document.getElementById('dots');
+  dots.innerHTML = Array.from({length: FREE_LIMIT}, (_, i) =>
+    `<div class="dot ${i < count ? 'on' : ''}"></div>`
+  ).join('');
+  document.getElementById('usage-text').textContent =
+    rem > 0 ? `${rem} free letter${rem !== 1 ? 's' : ''} left` : 'Free letters used';
+}
+async function generate() {
+  const name = document.getElementById('name').value.trim();
+  const job = document.getElementById('job').value.trim();
+  const company = document.getElementById('company').value.trim();
+  const jobdesc = document.getElementById('jobdesc').value.trim();
+  const exp = document.getElementById('exp').value.trim();
+  const tone = document.getElementById('tone').value;
+  const errEl = document.getElementById('err');
+  const btn = document.getElementById('genBtn');
+  const out = document.getElementById('output');
+  errEl.innerHTML = '';
+  if (!name || !job || !company || !jobdesc) {
+    errEl.innerHTML = '<div class="err">Please fill in all required fields.</div>';
+    return;
+  }
+  if (getCount() >= FREE_LIMIT) {
+    out.innerHTML = `<div class="paywall">
+      <h2>Free letters used up</h2>
+      <p>Upgrade to Pro for unlimited cover letters.</p>
+      <div class="price">$9 <span>/ month</span></div>
+      <button class="upgrade" onclick="alert('Payment coming soon!')">Upgrade to Pro →</button>
+    </div>`;
+    return;
+  }
+  const tones = { professional: 'formal and professional', friendly: 'warm and conversational', bold: 'confident and bold' };
+  const prompt = `Write a compelling cover letter for ${name} applying for ${job} at ${company}.\n\nJob description: ${jobdesc}\n${exp ? 'Background: ' + exp : ''}\nTone: ${tones[tone]}\n\nWrite a complete ready-to-send cover letter. Include greeting, 3 paragraphs, and closing. Be specific to the job and company. No placeholders.`;
+  btn.disabled = true;
+  out.innerHTML = `<div class="result"><div class="loading"><div class="spinner"></div><p>Writing your letter...</p></div></div>`;
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer GROQ_KEY'
+      },
+      body: JSON.stringify({
+        model: 'llama3-70b-8192',
+        messages: [{ role: 'user', content: prompt }],
+        max_tokens: 1000
+      })
+    });
+    const data = await res.json();
+    const text = data.choices?.[0]?.message?.content || '';
+    if (!text) throw new Error('empty');
+    addCount();
+    updateUI();
+    out.innerHTML = `<div class="result">
+      <div class="result-top">
+        <span>✦ Ready to send</span>
+        <button class="copy" onclick="copyText(this)">Copy</button>
+      </div>
+      <div class="result-body" id="letter">${text}</div>
+    </div>`;
+  } catch(e) {
+    out.innerHTML = '';
+    errEl.innerHTML = '<div class="err">Something went wrong. Check your API key and try again.</div>';
+  }
+  btn.disabled = false;
+}
+function copyText(btn) {
+  const text = document.getElementById('letter').innerText;
+  navigator.clipboard.writeText(text);
+  btn.textContent = 'Copied!';
+  btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 2000);
+}
+updateUI();
+</script>
+</body>
+</html>
